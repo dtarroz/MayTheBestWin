@@ -1,0 +1,51 @@
+﻿Afficher l'ip serveur seulement si on est encore sur le menu de creation
+Limiter la taille des noms des joueurs
+Si on est déconnecter puis ont se reconnecte.... la souris disparait
+refaire le reticule ?
+Changer le nom pour Fire 1
+Planete Kellax
+Les tires qui traversent les murs
+Mettre plus de point de respawn que de joueur sur la carte et vérifier la présence d'un collider sur le point
+Si on appuie sur Saut pendant un saut il saute quand il touche le sol !
+Changer le sons des pas et du saut
+Son au respawn
+couleur reticule (rouge on ne peut pas tier)
+Si déconnexion, remettre les paramètres par défaut (comme inGame)
+
+Couleur :
+Jaune
+Vert
+Orange
+bleu
+violet
+gris
+rouge
+Marron
+Noir
+
+
+
+sensibilité de la souris
+detection de la présence d'un mur pour le tir
+affichage des scores (tab)
+menu pause
+nettoyage des touches au démarrage
+image pour le démarrage
+refaire le menu général
+impact balle
+les bonus
+en équipe
+d'autre maps
+HUD
+
+
+options:
+volume sonore
+sensibilité de la souris
+FOV
+
+
+1709.0
+ - Diminution du volume des pas et du saut
+ - Option Volume
+ - Ajout son pour un tir validé, si on est blessé et impact du laser
