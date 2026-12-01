@@ -137,5 +137,8 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
+# Cache UPM
+.[Uu]pm-cache/
+
 # Macosx
 .DS_Store
