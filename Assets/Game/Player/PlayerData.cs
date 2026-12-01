@@ -38,5 +38,5 @@ public struct PlayerData
     public int NbDeaths;
 }
 
-public class PlayerDataList : SyncListStruct<PlayerData>
+public class PlayerDataList : SyncList<PlayerData>
 { }

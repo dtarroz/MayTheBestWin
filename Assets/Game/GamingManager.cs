@@ -19,7 +19,7 @@ public class GamingManager : NetworkBehaviour
     [SyncVar(hook = "OnChangeNumberFrags")]
     public string fragsMatch;
 
-    private PlayerDataList playersData = new PlayerDataList();
+    private readonly PlayerDataList playersData = new PlayerDataList();
     private List<PlayerInfo> playersInfo = new List<PlayerInfo>();
     List<GameObject> respawn = new List<GameObject>();
     private GameObject playerLocal;
@@ -163,7 +163,6 @@ public class GamingManager : NetworkBehaviour
             plData.NbDeaths = 0;
             playersData[i] = plData;
         }
-        playersData.Dirty(0);
 
         // Initialise la vie des joueurs et le placement
         GameObject[] playersGO = GameObject.FindGameObjectsWithTag("Player");
@@ -286,7 +285,6 @@ public class GamingManager : NetworkBehaviour
                         if (playersData[pdIndex].Position != pdTemp.Position || playersData[pdIndex].Ranking != pdTemp.Ranking)
                             playersData[pdIndex] = pdTemp;
                     }
-                    playersData.Dirty(0);
 
                     // Mise à jour de la vie du joueur qui vient de mourir en fonction de son ranking
                     pcTarget.health = playersData.Where(p => p.ID == pcTarget.ID).First().Ranking;
@@ -303,36 +301,38 @@ public class GamingManager : NetworkBehaviour
     /// </summary>
     private void RefreshMenuCreateJoin()
     {
-        OnChangeMaps(maps);
-        OnChangeTimeMatch(timeMatch);
-        OnChangeNumberFrags(fragsMatch);
+        OnChangeMaps(maps, maps);
+        OnChangeTimeMatch(timeMatch, timeMatch);
+        OnChangeNumberFrags(fragsMatch, fragsMatch);
     }
 
     /// <summary>
     /// Lors d'un changement de la variable maps
     /// </summary>
     /// <param name="mp">La nouvelle valeur</param>
-    private void OnChangeMaps(string mp)
+    private void OnChangeMaps(string oldValue, string newValue)
     {
-        menuManager.menuCreate_Join_Maps.text = mp;
+        menuManager.menuCreate_Join_Maps.text = newValue;
     }
 
     /// <summary>
     /// Lors d'un changement de la variable timeMatch
     /// </summary>
-    /// <param name="time">La nouvelle valeur</param>
-    private void OnChangeTimeMatch(string time)
+    /// <param name="oldValue">Ancienne valeur</param>
+    /// <param name="newValue">Nouvelle valeur</param>
+    private void OnChangeTimeMatch(string oldValue, string newValue)
     {
-        menuManager.menuCreate_Join_TimeMatch.text = time;
+        menuManager.menuCreate_Join_TimeMatch.text = newValue;
     }
 
     /// <summary>
     /// Lors d'un changement de la variable fragsMatch
     /// </summary>
-    /// <param name="frags">La nouvelle valeur</param>
-    private void OnChangeNumberFrags(string frags)
+    /// <param name="oldValue">Ancienne valeur</param>
+    /// <param name="newValue">Nouvelle valeur</param>
+    private void OnChangeNumberFrags(string oldValue, string newValue)
     {
-        menuManager.menuCreate_Join_NumberFrags.text = frags;
+        menuManager.menuCreate_Join_NumberFrags.text = newValue;
     }
 
     /// <summary>
@@ -340,10 +340,10 @@ public class GamingManager : NetworkBehaviour
     /// </summary>
     /// <param name="op"></param>
     /// <param name="itemIndex"></param>
-    private void OnChangePlayersData(SyncList<PlayerData>.Operation op, int itemIndex)
+    private void OnChangePlayersData(SyncList<PlayerData>.Operation op, int index, PlayerData oldItem, PlayerData newItem)
     {
         // Mise à jour de la liste des joueurs dans le menu Create Join, si on ajout ou enleve un joueur dans la partie
-        if (op == SyncList<PlayerData>.Operation.OP_ADD || op == SyncList<PlayerData>.Operation.OP_REMOVE)
+        if (op == SyncList<PlayerData>.Operation.OP_ADD || op == SyncList<PlayerData>.Operation.OP_REMOVEAT)
         {
             menuManager.menuCreate_LabelPlayers.text = "Joueurs connectés " + playersData.Count + "/9";
 
@@ -357,7 +357,7 @@ public class GamingManager : NetworkBehaviour
         }
 
         // Si on vient d'ajouter le joueur local
-        if (op == SyncList<PlayerData>.Operation.OP_ADD && playersData[itemIndex].ID == playerControllerLocal.ID)
+        if (op == SyncList<PlayerData>.Operation.OP_ADD && playersData[index].ID == playerControllerLocal.ID)
         {
             // On vient d'ajouter le joueur local et je ne suis pas le serveur, on affiche l'écran en attente de partie
             if (!isServer)
@@ -368,7 +368,7 @@ public class GamingManager : NetworkBehaviour
         }
 
         // Mise à jour des scores
-        if (op == SyncList<PlayerData>.Operation.OP_DIRTY)
+        if (op == SyncList<PlayerData>.Operation.OP_SET)
         {
             string players = "";
             string frags = "";
